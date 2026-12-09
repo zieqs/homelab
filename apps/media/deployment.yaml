@@ -67,9 +67,8 @@ spec:
               mountPath: /dev/dri
       volumes:
         - name: jellyfin-config
-          hostPath:
-            path: /mnt/sata-storage/HDD2-share/jellyfin
-            type: DirectoryOrCreate
+          persistentVolumeClaim:
+            claimName: jellyfin-config-pvc
         - name: jellyfin-media
           hostPath:
             path: /mnt/sata-storage/HDD2-share/jellyfin
