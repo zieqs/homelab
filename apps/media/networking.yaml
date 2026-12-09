@@ -97,7 +97,7 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: jellyfin.zieqs.online
+    - host: jellyfin.zieqs.com
       http:
         paths:
           - path: /
@@ -116,7 +116,7 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: radarr.zieqs.online
+    - host: radarr.zieqs.com
       http:
         paths:
           - path: /
@@ -126,7 +126,7 @@ spec:
                 name: radarr-svc
                 port:
                   number: 7878
-    - host: sonarr.zieqs.online
+    - host: sonarr.zieqs.com
       http:
         paths:
           - path: /
@@ -136,7 +136,7 @@ spec:
                 name: sonarr-svc
                 port:
                   number: 8989
-    - host: seerr.zieqs.online
+    - host: seerr.zieqs.com
       http:
         paths:
           - path: /
@@ -146,7 +146,7 @@ spec:
                 name: jellyseerr-svc
                 port:
                   number: 5055
-    - host: bazarr.zieqs.online
+    - host: bazarr.zieqs.com
       http:
         paths:
           - path: /
@@ -165,7 +165,7 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: qbit.zieqs.online
+    - host: qbit.zieqs.com
       http:
         paths:
           - path: /
@@ -175,7 +175,7 @@ spec:
                 name: qbittorrent-svc
                 port:
                   number: 8080
-    - host: prowlarr.zieqs.online
+    - host: prowlarr.zieqs.com
       http:
         paths:
           - path: /

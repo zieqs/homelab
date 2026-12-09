@@ -20,7 +20,7 @@ metadata:
     traefik.ingress.kubernetes.io/router.entrypoints: web
 spec:
   rules:
-    - host: couchdb.zieqs.online
+    - host: couchdb.zieqs.com
       http:
         paths:
           - path: /

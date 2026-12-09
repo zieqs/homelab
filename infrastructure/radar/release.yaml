@@ -21,7 +21,7 @@ spec:
       enabled: true
       className: "traefik"
       hosts:
-        - host: radar.zieqs.online
+        - host: radar.zieqs.com
           paths:
             - path: /
               pathType: Prefix

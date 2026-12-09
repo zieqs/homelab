@@ -21,7 +21,7 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: homeassistant.zieqs.online
+    - host: homeassistant.zieqs.com
       http:
         paths:
           - path: /

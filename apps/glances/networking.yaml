@@ -32,7 +32,7 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: glancesmaster.zieqs.online
+    - host: glancesmaster.zieqs.com
       http:
         paths:
           - path: /
@@ -42,7 +42,7 @@ spec:
                 name: glances-master-svc
                 port:
                   number: 61208
-    - host: glancesworkerone.zieqs.online
+    - host: glancesworkerone.zieqs.com
       http:
         paths:
           - path: /

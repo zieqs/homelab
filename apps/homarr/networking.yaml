@@ -21,7 +21,7 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: homarr.zieqs.online
+    - host: homarr.zieqs.com
       http:
         paths:
           - path: /
