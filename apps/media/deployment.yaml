@@ -5,6 +5,10 @@ metadata:
   namespace: media
 spec:
   replicas: 1
+  # Config lives on a single-writer SQLite DB in a hostPath. A rolling update
+  # runs two Jellyfin processes against the same DB and corrupts it.
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: jellyfin
