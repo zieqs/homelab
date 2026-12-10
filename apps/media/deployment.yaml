@@ -58,6 +58,14 @@ spec:
             runAsNonRoot: true
             runAsUser: 1000
             runAsGroup: 1000
+            # k3s' default AppArmor profile (cri-containerd.apparmor.d) is
+            # applied as a stack (cri-containerd.apparmor.d//&unconfined) and
+            # rejects .NET's cross-thread signals: signal rtmin+2 and abrt from
+            # the .NET BGC thread are DENIED, which aborts the server ~2s into
+            # startup (exit 139, no kernel fault). Unconfined is a workaround
+            # until the node's AppArmor/runc stacking is fixed.
+            appArmorProfile:
+              type: Unconfined
           volumeMounts:
             - name: jellyfin-config
               mountPath: /config
