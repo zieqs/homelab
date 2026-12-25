@@ -37,7 +37,7 @@ jobs:
           for dir in apps/*/ infrastructure/*/; do
             echo "=== $dir ==="
             if kustomize build "$dir" 2>/dev/null | yq eval 'del(.sops)' - | kubeconform \
-              -kubernetes-version 1.28.0 \
+              -kubernetes-version 1.36.0 \
               -strict \
               -ignore-missing-schemas \
               -summary; then
@@ -56,8 +56,9 @@ jobs:
 
       - name: Install sops
         run: |
-          VERSION=$(curl -sL https://api.github.com/repos/mozilla/sops/releases/latest | grep '"tag_name"' | cut -d'"' -f4 | cut -d'v' -f2)
-          curl -sL "https://github.com/mozilla/sops/releases/download/v${VERSION}/sops-v${VERSION}.linux.amd64" -o sops
+          VERSION=3.13.3
+          curl --fail --silent --show-error --location --retry 3 \
+            "https://github.com/getsops/sops/releases/download/v${VERSION}/sops-v${VERSION}.linux.amd64" -o sops
           chmod +x sops
           sudo mv sops /usr/local/bin/
           sops --version
