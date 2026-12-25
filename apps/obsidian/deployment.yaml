@@ -41,7 +41,7 @@ spec:
         # mount is read-only, so that chown fails and the pod exits 1 before
         # CouchDB ever starts. Stage the file on a writable emptyDir instead.
         - name: cors-config
-          image: couchdb:3.5.3
+          image: couchdb:3.5.4
           command:
             - sh
             - -c
@@ -54,7 +54,7 @@ spec:
               mountPath: /dst
       containers:
         - name: couchdb
-          image: couchdb:3.5.3
+          image: couchdb:3.5.4
           env:
             - name: COUCHDB_USER
               valueFrom:
